@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="نجدة ميكانيكية - طلب إسعاف السيارات على مدار الساعة">
+<meta name="theme-color" content="#111827">
+<title>🔧 نجدة ميكانيكية - Rescue Auto</title>
+
+<!-- AdSense (deferred) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6993906400716604" crossorigin="anonymous" defer></script>
+
+<style>
+/* === VARIABLES === */
+:root {
+  --bg: #111827;
+  --bg2: #1f2937;
+  --card: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.1);
+  --primary: #f59e0b;
+  --primary-d: #d97706;
+  --danger: #ef4444;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* === RESET === */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--primary);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img,video{max-width:100%}
+
+/* === NAV === */
+nav{
+  background:rgba(17,24,39,0.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:.9rem 1.5rem;
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:1.4rem;font-weight:900;color:var(--primary)}
+.menu-btn{
+  background:var(--primary);color:#111;border:none;
+  padding:.6rem 1.2rem;border-radius:8px;font-weight:700;font-size:.9rem;
+  transition:background .2s;
+}
+.menu-btn:hover{background:var(--primary-d)}
+
+/* === SIDE MENU === */
+.side-menu{
+  position:fixed;right:-280px;top:0;width:280px;height:100vh;
+  background:var(--bg2);border-left:1px solid var(--border);
+  padding:1.5rem 1rem;z-index:200;overflow-y:auto;
+  transition:right .3s ease;box-shadow:var(--shadow);
+}
+.side-menu.open{right:0}
+.close-btn{
+  background:var(--danger);color:#fff;border:none;
+  width:100%;padding:.7rem;border-radius:8px;margin-bottom:1.5rem;font-weight:700;
+}
+.side-menu a{
+  display:block;padding:.8rem 1rem;border-radius:8px;color:var(--text);
+  margin-bottom:.3rem;transition:background .2s;
+}
+.side-menu a:hover{background:var(--card)}
+.side-menu .sos-link{color:var(--primary);font-weight:700}
+.menu-divider{border:1px solid var(--border);margin:1rem 0}
+.menu-contacts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.5rem}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;background:var(--primary);
+  color:#111;border:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s;text-decoration:none;
+}
+.icon-btn:hover{transform:scale(1.1)}
+
+/* === HERO === */
+.hero{
+  background:linear-gradient(135deg,#0f172a 0%,#1f2937 100%);
+  padding:5rem 1.5rem 4rem;text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:1rem;color:var(--text)}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--muted);font-size:clamp(.95rem,2.5vw,1.1rem);max-width:560px;margin:0 auto 2rem}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn-primary{
+  background:var(--primary);color:#111;border:none;
+  padding:.9rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;
+  transition:all .2s;
+}
+.btn-primary:hover{background:var(--primary-d);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--primary);border:2px solid var(--primary);
+  padding:.9rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;
+  transition:all .2s;
+}
+.btn-outline:hover{background:var(--primary);color:#111}
+.hero-contacts{display:flex;gap:1rem;justify-content:center;margin-top:1.5rem}
+
+/* === SECTIONS === */
+section{padding:3.5rem 1.5rem;max-width:1200px;margin:0 auto}
+.section-title{
+  text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);
+  margin-bottom:2.5rem;color:var(--text);
+  padding-bottom:1rem;border-bottom:3px solid var(--primary);
+  display:inline-block;width:100%;
+}
+
+/* === CARDS GRID === */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+
+/* === SERVICE CARD === */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem 1.5rem;
+  transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--primary);transform:translateY(-4px)}
+.card-icon{font-size:2.5rem;margin-bottom:1rem}
+.card h3{color:var(--text);margin-bottom:.5rem;font-size:1.1rem}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:1rem;line-height:1.7}
+.card-price{color:var(--primary);font-weight:700;font-size:1.1rem;margin-bottom:1rem}
+.card-btn{
+  background:var(--primary);color:#111;border:none;
+  padding:.6rem 1.4rem;border-radius:50px;font-weight:700;font-size:.85rem;
+  transition:background .2s;
+}
+.card-btn:hover{background:var(--primary-d)}
+
+/* === PORTFOLIO === */
+.portfolio-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);height:200px;overflow:hidden;
+  position:relative;cursor:pointer;transition:transform .2s;
+}
+.portfolio-item:hover{transform:scale(1.03)}
+.portfolio-emoji{
+  display:flex;align-items:center;justify-content:center;
+  height:100%;font-size:4rem;
+}
+.portfolio-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.75);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;text-align:center;padding:1rem;
+}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay h3{color:#fff;font-size:1.1rem;margin-bottom:.3rem}
+.portfolio-overlay p{color:var(--muted);font-size:.85rem}
+
+/* === TIPS === */
+.tip-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;margin-bottom:1.5rem;
+  border-right:4px solid var(--primary);
+}
+.tip-card h3{color:var(--text);margin-bottom:.8rem}
+.tip-card p{color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.tip-card video{width:100%;border-radius:8px;max-width:560px}
+
+/* === REVIEWS === */
+.review-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;
+  border-top:3px solid var(--primary);
+}
+.stars{color:var(--primary);margin-bottom:.8rem}
+.review-text{color:var(--muted);font-style:italic;line-height:1.7;margin-bottom:1rem}
+.review-author{font-weight:700;color:var(--text)}
+
+/* === REVIEW FORM === */
+.review-form{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;max-width:560px;margin:2rem auto 0;
+}
+.review-form h3{color:var(--text);margin-bottom:1.5rem;font-size:1.3rem}
+
+/* === FORM FIELDS (shared) === */
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;margin-bottom:.4rem;font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg textarea,.fg select{
+  width:100%;padding:.8rem 1rem;border:1px solid var(--border);
+  border-radius:8px;background:rgba(255,255,255,0.05);
+  color:var(--text);font-size:.95rem;font-family:inherit;
+  transition:border-color .2s;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{
+  outline:none;border-color:var(--primary);
+}
+.fg textarea{resize:vertical;min-height:100px}
+.fg select option{background:var(--bg2);color:var(--text)}
+
+/* === CERTIFICATES === */
+.cert-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;text-align:center;
+  transition:border-color .2s;
+}
+.cert-card:hover{border-color:var(--primary)}
+.cert-icon{font-size:2.5rem;margin-bottom:.8rem}
+.cert-card h3{color:var(--text);font-size:1rem;margin-bottom:.3rem}
+.cert-card p{color:var(--muted);font-size:.85rem}
+
+/* === STATUS MSG === */
+.status-msg{
+  margin-top:1rem;padding:.8rem 1rem;border-radius:8px;
+  font-weight:600;font-size:.9rem;display:none;
+}
+.status-msg.green{background:rgba(34,197,94,.15);border-right:4px solid #22c55e;color:#4ade80;display:block}
+.status-msg.red{background:rgba(239,68,68,.15);border-right:4px solid #ef4444;color:#f87171;display:block}
+.status-msg.orange{background:rgba(245,158,11,.15);border-right:4px solid #f59e0b;color:#fbbf24;display:block}
+
+/* === SUBMIT BTN === */
+.submit-btn{
+  background:var(--primary);color:#111;border:none;
+  width:100%;padding:1rem;border-radius:50px;font-weight:700;font-size:1rem;
+  transition:background .2s;margin-top:.5rem;
+}
+.submit-btn:hover{background:var(--primary-d)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* === MODAL === */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);z-index:300;
+  overflow-y:auto;padding:2rem 1rem;
+}
+.modal-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);width:100%;max-width:520px;
+  margin:0 auto;padding:2rem;position:relative;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.modal-head h2{color:var(--text);font-size:1.4rem}
+.close-modal{background:none;border:none;color:var(--muted);font-size:1.5rem;line-height:1;transition:color .2s}
+.close-modal:hover{color:var(--danger)}
+.service-type-btns{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.type-btn{
+  background:var(--card);border:2px solid var(--border);border-radius:8px;
+  color:var(--text);padding:.8rem;font-weight:600;font-size:.9rem;
+  transition:all .2s;text-align:center;
+}
+.type-btn.active,.type-btn:hover{border-color:var(--primary);background:rgba(245,158,11,.1);color:var(--primary)}
+
+/* === GPS BTN === */
+.gps-btn{
+  background:rgba(245,158,11,.15);border:1px solid var(--primary);
+  color:var(--primary);border-radius:8px;padding:.7rem 1rem;
+  font-size:.85rem;font-weight:600;width:100%;margin-bottom:.5rem;
+  transition:background .2s;
+}
+.gps-btn:hover:not(:disabled){background:rgba(245,158,11,.25)}
+.gps-btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* === GPS STATUS === */
+.gps-status{
+  margin-bottom:1rem;padding:.6rem;border-radius:6px;
+  font-size:.85rem;font-weight:600;display:none;
+}
+.gps-status.success{background:rgba(34,197,94,.15);color:#4ade80;border-left:3px solid #22c55e;display:block}
+.gps-status.error{background:rgba(239,68,68,.15);color:#f87171;border-left:3px solid #ef4444;display:block}
+.gps-status.loading{background:rgba(245,158,11,.15);color:#fbbf24;border-left:3px solid #f59e0b;display:block}
+
+/* === FOOTER === */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  text-align:center;padding:2rem 1.5rem;
+}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.footer-links a{color:var(--primary);font-weight:600;font-size:.9rem}
+footer p{color:var(--muted);font-size:.85rem}
+
+/* === THEME TOGGLE === */
+.theme-btn{
+  position:fixed;bottom:1.5rem;left:1.5rem;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--primary);color:#111;border:none;font-size:1.3rem;
+  box-shadow:var(--shadow);z-index:50;transition:transform .2s;
+}
+.theme-btn:hover{transform:scale(1.1)}
+
+/* === LOADING SPINNER === */
+.spinner{
+  display:inline-block;width:18px;height:18px;
+  border:3px solid rgba(0,0,0,.2);border-top-color:#111;
+  border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* === LIGHT MODE === */
+html.light body{background:#f9fafb;color:#111827}
+html.light nav{background:rgba(249,250,251,.95)}
+html.light .side-menu{background:#fff}
+html.light .card,html.light .tip-card,html.light .review-card,
+html.light .cert-card,html.light .review-form,html.light .modal-box{background:#fff}
+html.light .fg input,html.light .fg textarea,html.light .fg select{background:#f3f4f6;color:#111}
+html.light .logo,html.light .section-title,html.light .card h3,
+html.light .cert-card h3,html.light .review-author,html.light .modal-head h2{color:#111827}
+html.light footer{background:#fff}
+
+/* === RESPONSIVE === */
+@media(max-width:600px){
+  nav{padding:.7rem 1rem}
+  .hero{padding:3rem 1rem 2.5rem}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-primary,.btn-outline{width:100%;max-width:300px}
+  section{padding:2.5rem 1rem}
+  .service-type-btns{grid-template-columns:1fr}
+}
+
+/* === PRINT === */
+@media print{nav,.side-menu,.theme-btn,.modal{display:none!important}}
+
+/* === REDUCED MOTION === */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- === NAV === -->
+<nav>
+  <span class="logo">🔧 نجدة ميكانيكية</span>
+  <button class="menu-btn" onclick="APP.menu.toggle()">☰ القائمة</button>
+</nav>
+
+<!-- === SIDE MENU === -->
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="APP.menu.close()">✕ إغلاق</button>
+  <a href="#home" onclick="APP.menu.close()">🏠 الرئيسية</a>
+  <a href="#services" onclick="APP.menu.close()">🔧 خدماتنا</a>
+  <a href="#portfolio" onclick="APP.menu.close()">📸 أعمالنا</a>
+  <a href="#tips" onclick="APP.menu.close()">💡 نصائح وفيديوهات</a>
+  <a href="#reviews" onclick="APP.menu.close()">⭐ آراء العملاء</a>
+  <a href="#certs" onclick="APP.menu.close()">🏆 الشهادات</a>
+  <a href="#" class="sos-link" onclick="APP.modal.open('reqModal');APP.menu.close()">🚨 اطلب نجدة الآن</a>
+  <div class="menu-divider"></div>
+  <p style="color:var(--muted);font-size:.85rem;margin-bottom:.8rem">📞 متاحون 24/7 في خدمتك</p>
+  <div class="menu-contacts">
+    <a href="tel:+213779365366" class="icon-btn" title="اتصل بنا">📱</a>
+    <a href="https://wa.me/213779365366" class="icon-btn" title="واتساب">💬</a>
+    <a href="mailto:info@rescueauto.dz" class="icon-btn" title="البريد">✉️</a>
+  </div>
+</div>
+
+<!-- === HERO === -->
+<section class="hero" id="home">
+  <h1>🚗 <span>نجدة ميكانيكية</span> على الفور</h1>
+  <p>ميكانيكي متنقل وإسعاف السيارات في جميع أنحاء الجزائر — أرسل موقعك وسنصل إليك.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="APP.modal.open('reqModal')">🚨 اطلب النجدة الآن</button>
+    <button class="btn-outline" onclick="APP.scrollTo('#services')">عرض الخدمات</button>
+  </div>
+  <div class="hero-contacts">
+    <a href="tel:+213779365366" class="icon-btn" title="اتصل">📱</a>
+    <a href="https://wa.me/213779365366" class="icon-btn" title="واتساب">💬</a>
+    <a href="mailto:info@rescueauto.dz" class="icon-btn" title="إيميل">✉️</a>
+  </div>
+</section>
+
+<!-- === SERVICES === -->
+<section id="services">
+  <h2 class="section-title">خدماتنا</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">🚗</div>
+      <h3>إسعاف السيارات</h3>
+      <p>خدمة قطر وإنقاذ السيارات المعطلة في الطريق بأسرع وقت ممكن.</p>
+      <div class="card-price">من 2000 دج</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔧</div>
+      <h3>ميكانيكي متنقل</h3>
+      <p>إصلاح الأعطال الميكانيكية في موقعك دون الحاجة لمرافق.</p>
+      <div class="card-price">من 1500 دج</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔋</div>
+      <h3>تغيير البطارية</h3>
+      <p>تركيب وفحص البطاريات في الموقع مع ضمان على قطع الغيار.</p>
+      <div class="card-price">من 1200 دج</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛞</div>
+      <h3>تبديل الإطارات</h3>
+      <p>تغيير الإطارات المثقوبة أو التالفة في أي مكان وبسرعة.</p>
+      <div class="card-price">من 800 دج</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">⛽</div>
+      <h3>توصيل الوقود</h3>
+      <p>نصلك بالوقود إذا نفد في الطريق في أي ولاية.</p>
+      <div class="card-price">من 600 دج</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>نجدة طارئة 24/7</h3>
+      <p>خدمة طوارئ على مدار الساعة، سبعة أيام في الأسبوع.</p>
+      <div class="card-price">اتصل للسعر</div>
+      <button class="card-btn" onclick="APP.modal.open('reqModal')">اطلب الخدمة</button>
+    </div>
+  </div>
+</section>
+
+<!-- === PORTFOLIO === -->
+<section id="portfolio" style="background:var(--bg2);max-width:100%;padding:3.5rem 1.5rem">
+  <div style="max-width:1200px;margin:0 auto">
+    <h2 class="section-title">أعمالنا</h2>
+    <div class="grid-3">
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">🚗</div>
+        <div class="portfolio-overlay">
+          <div><h3>إنقاذ سيارة على الطريق السريع</h3><p>قطر + إصلاح في الموقع</p></div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">🔧</div>
+        <div class="portfolio-overlay">
+          <div><h3>إصلاح موتور في الموقع</h3><p>تشخيص وإصلاح كامل</p></div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">🛞</div>
+        <div class="portfolio-overlay">
+          <div><h3>تغيير إطار مثقوب</h3><p>خدمة في أقل من 15 دقيقة</p></div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">🔋</div>
+        <div class="portfolio-overlay">
+          <div><h3>بطارية فارغة</h3><p>تشخيص وتبديل سريع</p></div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">⛽</div>
+        <div class="portfolio-overlay">
+          <div><h3>توصيل وقود طارئ</h3><p>وصلنا في أقل من 30 دقيقة</p></div>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-emoji">🚨</div>
+        <div class="portfolio-overlay">
+          <div><h3>نجدة ليلية</h3><p>خدمة 24/7 في كل الولايات</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === TIPS === -->
+<section id="tips">
+  <h2 class="section-title">نصائح وفيديوهات</h2>
+  <div class="tip-card">
+    <h3>🚗 نصيحة 1: علامات تدل على عطل وشيك</h3>
+    <p>إذا لاحظت صوت طقطقة عند الإدارة، أو ارتجاف المحرك، أو ضعف في الفرامل — لا تتجاهلها. توقف بأمان واتصل بنا فوراً قبل أن يتحول العطل إلى خطر.</p>
+    <video controls loading="lazy">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      متصفحك لا يدعم الفيديو.
+    </video>
+  </div>
+  <div class="tip-card">
+    <h3>🔋 نصيحة 2: صيانة البطارية</h3>
+    <p>افحص البطارية كل 6 أشهر، خاصة في الصيف. إذا تجاوزت 3 سنوات فكر في استبدالها. الإشارات: صعوبة الإقلاع، إضاءة ضعيفة، صوت نقر عند الاشتغال.</p>
+    <video controls loading="lazy">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      متصفحك لا يدعم الفيديو.
+    </video>
+  </div>
+  <div class="tip-card">
+    <h3>🛞 نصيحة 3: سلامة الإطارات</h3>
+    <p>تحقق من ضغط الإطارات أسبوعياً. الإطار المنكمش يزيد استهلاك الوقود ويشكل خطراً في الطرق السريعة. احتفظ دائماً بإطار احتياطي صالح.</p>
+    <video controls loading="lazy">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      متصفحك لا يدعم الفيديو.
+    </video>
+  </div>
+</section>
+
+<!-- === REVIEWS === -->
+<section id="reviews" style="background:var(--bg2);max-width:100%;padding:3.5rem 1.5rem">
+  <div style="max-width:1200px;margin:0 auto">
+    <h2 class="section-title">آراء العملاء</h2>
+    <div class="grid-3" style="margin-bottom:2rem">
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"وصلوا خلال 20 دقيقة، أصلحوا السيارة في الموقع، خدمة احترافية وسعر معقول!"</p>
+        <p class="review-author">— علي بن عمر</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"كانت عندي بطارية فارغة الساعة 2 الليل، اتصلت بهم ووصلوا بسرعة. شكراً جزيلاً!"</p>
+        <p class="review-author">— فاطمة زهرة</p>
+      </div>
+      <div class="review-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"أفضل خدمة نجدة جربتها، الميكانيكي كان محترف ومعه كل الأدوات اللازمة."</p>
+        <p class="review-author">— كريم بوعلام</p>
+      </div>
+    </div>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form">
+      <h3>شارك تجربتك</h3>
+      <form id="reviewForm" onsubmit="APP.forms.submitReview(event)">
+        <div class="fg">
+          <label for="rName">الاسم الكامل</label>
+          <input type="text" id="rName" required placeholder="اسمك الكامل" data-validation="text">
+        </div>
+        <div class="fg">
+          <label for="rEmail">البريد الإلكتروني</label>
+          <input type="email" id="rEmail" required placeholder="example@email.com" data-validation="email">
+        </div>
+        <div class="fg">
+          <label for="rRating">التقييم</label>
+          <select id="rRating" required>
+            <option value="">اختر التقييم...</option>
+            <option value="5">⭐⭐⭐⭐⭐ ممتاز</option>
+            <option value="4">⭐⭐⭐⭐ جيد جداً</option>
+            <option value="3">⭐⭐⭐ جيد</option>
+            <option value="2">⭐⭐ مقبول</option>
+            <option value="1">⭐ ضعيف</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="rText">رأيك</label>
+          <textarea id="rText" required placeholder="أخبرنا عن تجربتك..." data-validation="text"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="reviewSubmitBtn">إرسال التقييم</button>
+        <div class="status-msg" id="reviewStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- === CERTIFICATES === -->
+<section id="certs">
+  <h2 class="section-title">شهاداتنا ومميزاتنا</h2>
+  <div class="grid-3">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <h3>ميكانيكيون معتمدون</h3>
+      <p>فريق محترف ومرخص</p>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">✅</div>
+      <h3>معتمد ومؤمن</h3>
+      <p>ضمان على كل الخدمات</p>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚡</div>
+      <h3>استجابة سريعة</h3>
+      <p>أقل من 30 دقيقة في المدن</p>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <h3>مؤمن بالكامل</h3>
+      <p>تأمين شامل على الأعمال</p>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📍</div>
+      <h3>تغطية واسعة</h3>
+      <p>جميع ولايات الجزائر</p>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">👨‍🔧</div>
+      <h3>خبرة 10+ سنوات</h3>
+      <p>آلاف العملاء الراضين</p>
+    </div>
+  </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer>
+  <div class="footer-links">
+    <a href="tel:+213779365366">📱 +213 779 365 366</a>
+    <a href="mailto:info@rescueauto.dz">✉️ info@rescueauto.dz</a>
+    <a href="https://wa.me/213779365366">💬 واتساب</a>
+  </div>
+  <p>© 2026 نجدة ميكانيكية — خدمة احترافية منذ 2015</p>
+</footer>
+
+<!-- === REQUEST MODAL === -->
+<div class="modal" id="reqModal" onclick="APP.modal.outsideClick(event,'reqModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>🚨 اطلب النجدة</h2>
+      <button class="close-modal" onclick="APP.modal.close('reqModal')">✕</button>
+    </div>
+
+    <form id="reqForm" onsubmit="APP.forms.submitRequest(event)">
+      <!-- Service type -->
+      <div class="service-type-btns" id="serviceTypeBtns">
+        <button type="button" class="type-btn active" data-type="إسعاف السيارة" onclick="APP.setType(this)">🚗 إسعاف سيارة</button>
+        <button type="button" class="type-btn" data-type="ميكانيكي متنقل" onclick="APP.setType(this)">🔧 ميكانيكي متنقل</button>
+      </div>
+      <input type="hidden" id="serviceType" value="إسعاف السيارة">
+
+      <div class="fg">
+        <label for="firstName">الاسم الأول *</label>
+        <input type="text" id="firstName" required placeholder="اسمك الأول" data-validation="text">
+      </div>
+      <div class="fg">
+        <label for="lastName">اسم العائلة *</label>
+        <input type="text" id="lastName" required placeholder="اسم العائلة" data-validation="text">
+      </div>
+      <div class="fg">
+        <label for="phone">رقم الهاتف *</label>
+        <input type="tel" id="phone" required placeholder="0XXX XXX XXX" data-validation="phone">
+      </div>
+      <div class="fg">
+        <label for="wilaya">الولاية *</label>
+        <select id="wilaya" required data-validation="select">
+          <option value="">اختر الولاية...</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="baladiya">البلدية *</label>
+        <select id="baladiya" required data-validation="select">
+          <option value="">اختر البلدية أولاً الولاية...</option>
+        </select>
+      </div>
+
+      <!-- === GPS SYSTEM ADDED === -->
+      <div class="gps-status" id="gpsStatus"></div>
+      <button type="button" class="gps-btn" onclick="APP.gps.handleEmergency()" id="gpsBtn">
+        📍 تحديد موقعي تلقائياً
+      </button>
+
+      <div class="fg">
+        <label for="place">الموقع الدقيق / وصف المكان *</label>
+        <textarea id="place" required placeholder="صف موقعك بدقة..." data-validation="text"></textarea>
+      </div>
+      <div class="fg">
+        <label for="problem">وصف المشكلة</label>
+        <textarea id="problem" placeholder="اشرح العطل أو المشكلة باختصار..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="reqSubmitBtn">🚨 إرسال طلب النجدة</button>
+      <div class="status-msg" id="reqStatus"></div>
+    </form>
+  </div>
+</div>
+
+<!-- === THEME TOGGLE === -->
+<button class="theme-btn" onclick="APP.theme.toggle()" title="تبديل الثيم" id="themeBtn">☀️</button>
+
+<!-- === MAIN SCRIPT === -->
+<script>
+// ============================================================
+// === RESCUE PLATFORM — MAIN APP ===
+// ============================================================
+
+const APP = {
+
+  // === CONFIG ===
+  config: {
+    googleSheetURL: 'https://script.google.com/macros/s/AKfycbzzp46WurK6vvYLajNxh_MDYf877S8kVihh3iA1ov4rqdmGGYvv_ueeis2V3OZNB5LH3g/exec',
+    telegramToken:  '8868045105:AAHMKmmLKPpXQMK4-kqEgp_L8bURj2Qj2Oo',
+    telegramChatId: '7971832531',
+    timeout: 10000
+  },
+
+  // === WILAYAS DATA ===
+  wilayasData: {
+    'سطيف':     ['سطيف','عين أزال','بئر العرش','بوعنداس','القلتة','العلمة','أولاد سي أحمد'],
+    'الجزائر':  ['الجزائر الوسطى','باب الوادي','الحراش','برج البحري','الدار البيضاء','حيدرة'],
+    'وهران':    ['وهران','السانية','عين الترك','بطيوة','بئر الجير','مرسى الكبير'],
+    'قسنطينة': ['قسنطينة','ابن زياد','الحامة','زيغود يوسف','عين عبيد'],
+    'عنابة':   ['عنابة','سيدي عمار','برحال','شطايبي','الحجار'],
+    'بجاية':   ['بجاية','أقبو','سيدي عيش','تيشي','البرج'],
+    'تيزي وزو':['تيزي وزو','عزازقة','دراع بن خدة','إيسر','بومرداس'],
+    'باتنة':   ['باتنة','عين التوتة','مروانة','نقاوس','آريس'],
+    'أخرى':    ['مدينتي']
+  },
+
+  // === SECURITY ===
+  security: {
+    escapeHtml(t) {
+      if (typeof t !== 'string') return '';
+      return t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    },
+    sanitize(t) {
+      if (typeof t !== 'string') return '';
+      return t.trim().replace(/<script[\s\S]*?<\/script>/gi,'').replace(/javascript:/gi,'').substring(0,500);
+    },
+    _last: 0,
+    canSubmit() {
+      const now = Date.now();
+      if (now - this._last < 3000) return false;
+      this._last = now; return true;
+    }
+  },
+
+  // === VALIDATION ===
+  validation: {
+    isEmail: e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),
+    isPhone: p => /^[\d+\-\s()]{9,}$/.test(p.replace(/\s/g,'')),
+    isText:  t => typeof t==='string' && t.trim().length>=2 && t.length<=200,
+    isSelect:s => typeof s==='string' && s.length>0,
+
+    validateForm(form) {
+      let ok = true;
+      form.querySelectorAll('[data-validation]').forEach(f => {
+        const v = f.value.trim(), type = f.dataset.validation;
+        const valid =
+          type==='email'  ? this.isEmail(v) :
+          type==='phone'  ? this.isPhone(v) :
+          type==='select' ? this.isSelect(v) :
+          this.isText(v);
+        f.style.borderColor = valid ? '' : 'var(--danger)';
+        if (!valid) ok = false;
+      });
+      return ok;
+    }
+  },
+
+  // === MENU ===
+  menu: {
+    el: () => document.getElementById('sideMenu'),
+    toggle() { this.el().classList.toggle('open'); },
+    close()  { this.el().classList.remove('open'); }
+  },
+
+  // === MODAL ===
+  modal: {
+    open(id)  { const m=document.getElementById(id); if(m){m.style.display='block';document.body.style.overflow='hidden';} },
+    close(id) { const m=document.getElementById(id); if(m){m.style.display='none';document.body.style.overflow='';} },
+    outsideClick(e,id) { if(e.target===document.getElementById(id)) this.close(id); }
+  },
+
+  // === THEME ===
+  theme: {
+    init() {
+      const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      this.apply(saved);
+    },
+    apply(t) {
+      document.documentElement.classList.toggle('light', t==='light');
+      localStorage.setItem('theme', t);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = t==='light' ? '🌙' : '☀️';
+    },
+    toggle() {
+      this.apply(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+    }
+  },
+
+  // === GPS SYSTEM ADDED ===
+  gps: {
+    // === LOCATION INTEGRATION ===
+    handleEmergency() {
+      const btn = document.getElementById('gpsBtn');
+      const status = document.getElementById('gpsStatus');
+      const placeInput = document.getElementById('place');
+
+      if (!navigator.geolocation) {
+        APP.showGpsMsg('gpsStatus', '❌ متصفحك لا يدعم التحديد الموقعي', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري التحديد...';
+      APP.showGpsMsg('gpsStatus', '🔍 نبحث عن موقعك بدقة...', 'loading');
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+          // === AUTO-FILL LOCATION ===
+          placeInput.value = `${lat.toFixed(5)}, ${lng.toFixed(5)} (${mapUrl})`;
+
+          btn.style.background = 'rgba(34, 197, 94, 0.3)';
+          btn.style.borderColor = '#22c55e';
+          btn.style.color = '#4ade80';
+          btn.textContent = '✅ تم تحديد الموقع';
+          APP.showGpsMsg('gpsStatus', '✅ تم تحديد موقعك بنجاح!', 'success');
+
+          btn.disabled = false;
+        },
+        (err) => {
+          btn.disabled = false;
+          btn.textContent = '📍 تحديد موقعي تلقائياً';
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+          
+          if (err.code === err.PERMISSION_DENIED) {
+            APP.showGpsMsg('gpsStatus', '❌ يرجى السماح بالوصول للموقع', 'error');
+          } else if (err.code === err.TIMEOUT) {
+            APP.showGpsMsg('gpsStatus', '⏱️ انتهت مهلة التحديد — أدخل الموقع يدوياً', 'error');
+          } else {
+            APP.showGpsMsg('gpsStatus', '❌ تعذر تحديد الموقع — أدخل يدوياً', 'error');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+  },
+
+  // === GPS STATUS HELPER ===
+  showGpsMsg(id, text, type) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'gps-status ' + type;
+  },
+
+  // === WILAYA/BALADIYA ===
+  setType(btn) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('serviceType').value = btn.dataset.type;
+  },
+
+  initWilayas() {
+    const wSelect = document.getElementById('wilaya');
+    const bSelect = document.getElementById('baladiya');
+    Object.keys(this.wilayasData).forEach(w => {
+      wSelect.add(new Option(w, w));
+    });
+    wSelect.addEventListener('change', () => {
+      const list = APP.wilayasData[wSelect.value] || [];
+      bSelect.innerHTML = '<option value="">اختر البلدية...</option>';
+      list.forEach(b => bSelect.add(new Option(b, b)));
+    });
+  },
+
+  // === STATUS HELPER ===
+  showMsg(id, text, type) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'status-msg ' + type;
+  },
+
+  // === API: GOOGLE SHEETS ===
+  async sendToSheets(data) {
+    const res = await fetch(APP.config.googleSheetURL, {
+      method: 'POST',
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(APP.config.timeout)
+    });
+    return res;
+  },
+
+  // === API: TELEGRAM SEND ===
+  async sendToTelegram(msg) {
+    const res = await fetch(`https://api.telegram.org/bot${APP.config.telegramToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: APP.config.telegramChatId, text: msg, parse_mode: 'HTML' }),
+      signal: AbortSignal.timeout(APP.config.timeout)
+    });
+    return res;
+  },
+
+  // === FORMS ===
+  forms: {
+
+    // === FORM: طلب النجدة ===
+    async submitRequest(event) {
+      event.preventDefault();
+      if (!APP.security.canSubmit()) { APP.showMsg('reqStatus','انتظر لحظة قبل الإرسال','orange'); return; }
+
+      const form = event.target;
+      if (!APP.validation.validateForm(form)) { APP.showMsg('reqStatus','يرجى ملء جميع الحقول بشكل صحيح','orange'); return; }
+
+      const btn = document.getElementById('reqSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> جاري الإرسال...';
+
+      const S = APP.security;
+      const data = {
+        serviceType: S.sanitize(document.getElementById('serviceType').value),
+        firstName:   S.sanitize(document.getElementById('firstName').value),
+        lastName:    S.sanitize(document.getElementById('lastName').value),
+        phone:       S.sanitize(document.getElementById('phone').value),
+        wilaya:      S.sanitize(document.getElementById('wilaya').value),
+        baladiya:    S.sanitize(document.getElementById('baladiya').value),
+        place:       S.sanitize(document.getElementById('place').value),
+        problem:     S.sanitize(document.getElementById('problem').value),
+        timestamp:   new Date().toISOString()
+      };
+
+      const msg = `🚨 <b>طلب نجدة جديد</b>
+
+🔧 <b>النوع:</b> ${S.escapeHtml(data.serviceType)}
+👤 <b>الاسم:</b> ${S.escapeHtml(data.firstName)} ${S.escapeHtml(data.lastName)}
+📞 <b>الهاتف:</b> ${S.escapeHtml(data.phone)}
+🏙️ <b>الولاية:</b> ${S.escapeHtml(data.wilaya)}
+🏘️ <b>البلدية:</b> ${S.escapeHtml(data.baladiya)}
+📍 <b>الموقع:</b> ${S.escapeHtml(data.place)}
+⚠️ <b>المشكلة:</b> ${S.escapeHtml(data.problem||'لم يُحدد')}
+⏰ <b>الوقت:</b> ${new Date(data.timestamp).toLocaleString('ar-DZ')}`;
+
+      try {
+        // === GOOGLE SHEET SEND ===
+        await APP.sendToSheets(data);
+        // === TELEGRAM SEND ===
+        await APP.sendToTelegram(msg);
+
+        APP.showMsg('reqStatus','✅ تم إرسال طلبك بنجاح! سيتصل بك فريقنا قريباً.','green');
+        form.reset();
+        document.querySelectorAll('.type-btn').forEach((b,i) => b.classList.toggle('active', i===0));
+        document.getElementById('serviceType').value = 'إسعاف السيارة';
+        document.getElementById('gpsBtn').textContent = '📍 تحديد موقعي تلقائياً';
+        document.getElementById('gpsBtn').style.background = '';
+        document.getElementById('gpsBtn').style.borderColor = '';
+        document.getElementById('gpsBtn').style.color = '';
+        document.getElementById('gpsStatus').className = 'gps-status';
+        setTimeout(() => APP.modal.close('reqModal'), 2500);
+      } catch(e) {
+        APP.showMsg('reqStatus','❌ حدث خطأ، حاول مجدداً أو اتصل بنا مباشرة.','red');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚨 إرسال طلب النجدة';
+      }
+    },
+
+    // === FORM: تقييم العميل ===
+    async submitReview(event) {
+      event.preventDefault();
+      if (!APP.security.canSubmit()) { alert('انتظر لحظة قبل الإرسال'); return; }
+
+      const form = event.target;
+      if (!APP.validation.validateForm(form)) { alert('يرجى ملء جميع الحقول بشكل صحيح'); return; }
+
+      const btn = document.getElementById('reviewSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> جاري الإرسال...';
+
+      const S = APP.security;
+      const data = {
+        name:      S.sanitize(document.getElementById('rName').value),
+        email:     S.sanitize(document.getElementById('rEmail').value),
+        rating:    document.getElementById('rRating').value,
+        review:    S.sanitize(document.getElementById('rText').value),
+        timestamp: new Date().toISOString()
+      };
+
+      // === TELEGRAM SEND (review) ===
+      const msg = `⭐ <b>تقييم جديد</b>
+
+👤 <b>الاسم:</b> ${S.escapeHtml(data.name)}
+📧 <b>الإيميل:</b> ${S.escapeHtml(data.email)}
+⭐ <b>التقييم:</b> ${data.rating}/5
+📝 <b>التعليق:</b>
+${S.escapeHtml(data.review)}`;
+
+      try {
+        await APP.sendToTelegram(msg);
+        APP.showMsg('reviewStatus','✅ شكراً على تقييمك! نقدر رأيك.','green');
+        form.reset();
+      } catch(e) {
+        APP.showMsg('reviewStatus','❌ حدث خطأ، حاول مجدداً.','red');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال التقييم';
+      }
+    }
+  },
+
+  // === SMOOTH SCROLL ===
+  scrollTo(selector) {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  },
+
+  // === CLOSE MENU ON OUTSIDE CLICK ===
+  _initOutsideClick() {
+    document.addEventListener('click', e => {
+      const menu = document.getElementById('sideMenu');
+      const menuBtn = document.querySelector('.menu-btn');
+      if (menu && !menu.contains(e.target) && menuBtn && !menuBtn.contains(e.target)) {
+        APP.menu.close();
+      }
+    });
+  },
+
+  // === SCROLL ANIMATIONS (lightweight) ===
+  _initAnimations() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card,.review-card,.cert-card,.tip-card,.portfolio-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      obs.observe(el);
+    });
+  },
+
+  // === INIT ===
+  init() {
+    this.theme.init();
+    this.initWilayas();
+    this._initOutsideClick();
+    this._initAnimations();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href && href !== '#') { e.preventDefault(); APP.scrollTo(href); }
+      });
+    });
+  }
+};
+
+// === START ===
+document.addEventListener('DOMContentLoaded', () => APP.init());
+</script>
+</body>
+</html>
